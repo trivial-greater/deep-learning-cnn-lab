@@ -25,6 +25,14 @@
    - **`1×1` 卷积**：多通道逐点融合、通道瘦身、ResNet 维度对齐
    - **Inception（GoogLeNet）**：多尺度四路并行、`1×1` 瓶颈降 90% 算力、通道配比与辅助分类器
    - **实战张量维度对齐速查表**：`Concat` vs `Add`、`Padding` / `Stride` / `1×1 Conv` / `Flatten`
+4. **[目标检测（卷积滑窗 / YOLO / R-CNN）与语义分割（转置卷积 / U-Net）](./docs/04-object-detection-and-unet.md)**
+   - **卷积实现滑动窗口**：FC 卷积化、`14×14 / 16×16 / 28×28` 维度演变（含 PPT 勘误）、算力减少 11.1× 的代码实现真相
+   - **YOLO 全解**：网格归属与越界坐标、人工 `.txt` → 网格张量自动转换、切片保维 `0:1` 与广播掩码、IoU / NMS、Anchor Box 一格多目标
+   - **转置卷积与 U-Net**：一对多盖印章与 $C^\top$、双线性插值特例证明、棋盘效应、U-Net 通道拼接融合 What + Where、与 ResNet 的历史与现代合体
+5. **[人脸识别、神经风格迁移、1D/3D 卷积与经典机器学习延伸](./docs/05-face-recognition-style-transfer-and-ml-foundations.md)**
+   - **人脸识别**：One-Shot 差异函数、孪生网络、Triplet Loss（`max(z, 0)` 与 ReLU/Hinge Loss 同源）、二分类 DeepFace、共享权重反向传播梯度累加、工业级 `precompute` + 向量检索全流程
+   - **神经风格迁移**：CNN 逐层可视化、Gram 风格矩阵手算推导与 `A @ A.T` 实现
+   - **1D / 3D 卷积推广**与 **经典 ML 理论延伸**：GMM、SVM、Cover 定理、机器学习“XX 机”图鉴与 ELM 原理
 
 ### 二、可运行动手实验项目（`numpy_cnn_lab/` + `experiments/`）
 - `numpy_cnn_lab/layers.py`：纯 NumPy 实现 `Conv2D`（支持交叉相关与 180° 翻转数学卷积对照）、`MaxPool2D`、`ReLU`、`Flatten`、`Linear`、`SoftmaxCrossEntropy`（均含解析反向传播）
